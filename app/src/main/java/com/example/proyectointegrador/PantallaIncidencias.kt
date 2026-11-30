@@ -1,15 +1,12 @@
 package com.example.proyectointegrador
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,18 +19,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.filled.PriorityHigh
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -42,28 +45,15 @@ import com.example.proyectointegrador.ui.theme.ProyectoIntegradorTheme
 
 /**
  * Pantalla 5: Reportar Incidencia - Esqueleto Visual Estático
- * Basado en la maqueta visual oficial U-TAD (Sin barra inferior para evitar interferencias)
+ * Basado en la maqueta visual oficial U-TAD
  */
-class PantallaIncidencias : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            ProyectoIntegradorTheme {
-                PantallaIncidenciasScreen(
-                    onBackClick = { finish() }
-                )
-            }
-        }
-    }
-}
-
 @Composable
 fun PantallaIncidenciasScreen(
-    onBackClick: () -> Unit = {}
+    onNavegar: (Any) -> Unit = {}
 ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = { IncidenciasBottomBar(onNavegar) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -75,7 +65,7 @@ fun PantallaIncidenciasScreen(
         ) {
             Spacer(modifier = Modifier.height(12.dp))
 
-            // CABECERA SUPERIOR: Flecha Atrás + U-tad / Llaves + Avatar RR
+            // CABECERA SUPERIOR: U-tad / Llaves + Avatar RR
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -85,13 +75,6 @@ fun PantallaIncidenciasScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.cd_back),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
                     Text(
                         text = stringResource(R.string.brand_header),
                         style = MaterialTheme.typography.titleMedium,
@@ -317,6 +300,46 @@ fun PantallaIncidenciasScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
+}
+
+// Barra inferior con las 4 pantallas, con Incidencias marcada
+@Composable
+private fun IncidenciasBottomBar(onNavegar: (Any) -> Unit) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.background) {
+        IncidenciasBottomItem(Icons.Default.VpnKey, stringResource(R.string.nav_llaves), selected = false, onClick = { onNavegar(RutaConsultaLlaves) })
+        IncidenciasBottomItem(Icons.Default.Nfc, stringResource(R.string.nav_nfc), selected = false, onClick = { onNavegar(RutaNfc) })
+        IncidenciasBottomItem(Icons.Default.Replay, stringResource(R.string.nav_prestamos), selected = false, onClick = { onNavegar(RutaPrestamos) })
+        IncidenciasBottomItem(Icons.Default.PriorityHigh, stringResource(R.string.nav_incidencias), selected = true, onClick = { onNavegar(RutaIncidencias) })
+    }
+}
+
+// Botón de la barra inferior, con el mismo estilo que en Consulta de llaves
+@Composable
+private fun RowScope.IncidenciasBottomItem(
+    icon: ImageVector,
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    NavigationBarItem(
+        selected = selected,
+        onClick = onClick,
+        icon = { Icon(imageVector = icon, contentDescription = null) },
+        label = {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+            )
+        },
+        colors = NavigationBarItemDefaults.colors(
+            selectedIconColor = MaterialTheme.colorScheme.primary,
+            selectedTextColor = MaterialTheme.colorScheme.primary,
+            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    )
 }
 
 @Preview(showBackground = true)

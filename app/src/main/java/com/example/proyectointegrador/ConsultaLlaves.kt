@@ -1,10 +1,6 @@
 package com.example.proyectointegrador
 
-import android.os.Bundle
 import com.example.proyectointegrador.R
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,23 +44,13 @@ import com.example.proyectointegrador.ui.theme.ProyectoIntegradorTheme
 /**
  * Pantalla: Consulta de llaves - Esqueleto visual estático
  */
-class ConsultaLlaves : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            ProyectoIntegradorTheme {
-                ConsultaLlavesScreen()
-            }
-        }
-    }
-}
-
 @Composable
-fun ConsultaLlavesScreen() {
+fun ConsultaLlavesScreen(
+    onNavegar: (Any) -> Unit = {}
+) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = { ConsultaLlavesBottomBar() }
+        bottomBar = { ConsultaLlavesBottomBar(onNavegar) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -268,12 +254,12 @@ private fun KeyCard(name: String, status: String, available: Boolean) {
 }
 
 @Composable
-private fun ConsultaLlavesBottomBar() {
+private fun ConsultaLlavesBottomBar(onNavegar: (Any) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.background) {
-        BottomItem(Icons.Default.VpnKey, stringResource(R.string.nav_llaves), selected = true)
-        BottomItem(Icons.Default.Nfc, stringResource(R.string.nav_nfc), selected = false)
-        BottomItem(Icons.Default.Replay, stringResource(R.string.nav_prestamos), selected = false)
-        BottomItem(Icons.Default.PriorityHigh, stringResource(R.string.nav_incidencias), selected = false)
+        BottomItem(Icons.Default.VpnKey, stringResource(R.string.nav_llaves), selected = true, onClick = { onNavegar(RutaConsultaLlaves) })
+        BottomItem(Icons.Default.Nfc, stringResource(R.string.nav_nfc), selected = false, onClick = { onNavegar(RutaNfc) })
+        BottomItem(Icons.Default.Replay, stringResource(R.string.nav_prestamos), selected = false, onClick = { onNavegar(RutaPrestamos) })
+        BottomItem(Icons.Default.PriorityHigh, stringResource(R.string.nav_incidencias), selected = false, onClick = { onNavegar(RutaIncidencias) })
     }
 }
 
@@ -281,11 +267,12 @@ private fun ConsultaLlavesBottomBar() {
 private fun androidx.compose.foundation.layout.RowScope.BottomItem(
     icon: ImageVector,
     label: String,
-    selected: Boolean
+    selected: Boolean,
+    onClick: () -> Unit
 ) {
     NavigationBarItem(
         selected = selected,
-        onClick = {},
+        onClick = onClick,
         icon = { Icon(imageVector = icon, contentDescription = null) },
         label = {
             Text(

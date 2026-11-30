@@ -37,7 +37,8 @@ import com.example.proyectointegrador.ui.viewmodels.PrestamoUiState
 
 @Composable
 fun PrestamosActivosScreen(
-    viewModel: PrestamoView = viewModel()
+    viewModel: PrestamoView = viewModel(),
+    onNavegar: (Any) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -45,10 +46,10 @@ fun PrestamosActivosScreen(
         containerColor = Superficie,
         bottomBar = {
             NavigationBar(containerColor = Superficie) {
-                MenuPrestamos(Icons.Default.VpnKey, "Llaves", false)
-                MenuPrestamos(Icons.Default.Nfc, "NFC", false)
-                MenuPrestamos(Icons.Default.Replay, "Préstamos", true)
-                MenuPrestamos(Icons.Default.PriorityHigh, "Incidencias", false)
+                MenuPrestamos(Icons.Default.VpnKey, "Llaves", false, onClick = { onNavegar(RutaConsultaLlaves) })
+                MenuPrestamos(Icons.Default.Nfc, "NFC", false, onClick = { onNavegar(RutaNfc) })
+                MenuPrestamos(Icons.Default.Replay, "Préstamos", true, onClick = { onNavegar(RutaPrestamos) })
+                MenuPrestamos(Icons.Default.PriorityHigh, "Incidencias", false, onClick = { onNavegar(RutaIncidencias) })
             }
         }
     ) { padding ->
@@ -291,12 +292,13 @@ fun TarjetaPrestamo(
 fun RowScope.MenuPrestamos(
     icono: ImageVector,
     nombre: String,
-    seleccionado: Boolean
+    seleccionado: Boolean,
+    onClick: () -> Unit
 ) {
 
     NavigationBarItem(
         selected = seleccionado,
-        onClick = {},
+        onClick = onClick,
         icon = {
             Icon(icono, contentDescription = null)
         },

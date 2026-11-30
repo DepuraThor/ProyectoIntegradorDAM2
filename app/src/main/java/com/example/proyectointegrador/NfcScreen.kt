@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.filled.PriorityHigh
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,7 +29,8 @@ import androidx.compose.ui.unit.sp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NfcScreen(
-    onNfcDetected: (String) -> Unit = {}
+    onNfcDetected: (String) -> Unit = {},
+    onNavegar: (Any) -> Unit = {}
 ) {
 
     // Paleta de colores necesaria.
@@ -43,7 +44,7 @@ fun NfcScreen(
         modifier = Modifier.fillMaxSize(),
         containerColor = backgroundLight,
         bottomBar = {
-            NfcBottomNavigationBar(activeColor = primaryBlue, inactiveColor = textGray)
+            NfcBottomNavigationBar(activeColor = primaryBlue, inactiveColor = textGray, onNavegar = onNavegar)
         }
     ) { innerPadding ->
 
@@ -174,7 +175,7 @@ fun NfcScreen(
 }
 
 @Composable
-fun NfcBottomNavigationBar(activeColor: Color, inactiveColor: Color) {
+fun NfcBottomNavigationBar(activeColor: Color, inactiveColor: Color, onNavegar: (Any) -> Unit) {
 
     // Estructura la barra inferior reservando sus respectivos slots.
     NavigationBar(
@@ -184,17 +185,17 @@ fun NfcBottomNavigationBar(activeColor: Color, inactiveColor: Color) {
 
         // Menu con los iconos basicos del core por defecto para evitar fallos.
         val menuItems = listOf(
-            MenuData("Llaves", Icons.Default.Home, false),
-            MenuData("NFC", Icons.Default.Star, true),
-            MenuData("Préstamos", Icons.Default.Edit, false),
-            MenuData("Incidencias", Icons.Default.Warning, false)
+            MenuData("Llaves", Icons.Default.VpnKey, false, RutaConsultaLlaves),
+            MenuData("NFC", Icons.Default.Nfc, true, RutaNfc),
+            MenuData("Préstamos", Icons.Default.Replay, false, RutaPrestamos),
+            MenuData("Incidencias", Icons.Default.PriorityHigh, false, RutaIncidencias)
         )
 
         // Iteramos de forma eficiente sobre cada elemento para pintar los botones.
         menuItems.forEach { item ->
             NavigationBarItem(
                 selected = item.isSelected,
-                onClick = { },
+                onClick = { onNavegar(item.ruta) },
                 label = { Text(text = item.title) },
                 icon = {
                     Icon(
@@ -215,7 +216,7 @@ fun NfcBottomNavigationBar(activeColor: Color, inactiveColor: Color) {
 }
 
 // Atributos necesarios para modelar las opciones de la barra inferior.
-data class MenuData(val title: String, val icon: ImageVector, val isSelected: Boolean)
+data class MenuData(val title: String, val icon: ImageVector, val isSelected: Boolean, val ruta: Any)
 
 // Permite habilitar la vista previa interactiva en el panel lateral del IDE.
 @Preview(showBackground = true, showSystemUi = true)
