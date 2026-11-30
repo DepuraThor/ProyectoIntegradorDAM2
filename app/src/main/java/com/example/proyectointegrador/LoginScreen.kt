@@ -3,6 +3,8 @@ package com.example.proyectointegrador
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Key
@@ -33,7 +35,8 @@ val TextoBoton = Color(0xFFFAFBFC)
 
 @Composable
 fun LoginHeaderScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAcceder: () -> Unit = {}
 ) {
     var correo by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -42,6 +45,7 @@ fun LoginHeaderScreen(
         modifier = modifier
             .fillMaxSize()
             .background(FondoPantalla)
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
@@ -193,7 +197,7 @@ fun LoginHeaderScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
-                onClick = { /* Acción de Acceso */ },
+                onClick = onAcceder,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
